@@ -1,0 +1,245 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Quiz Vật Lí 10 - 35 câu</title>
+
+<style>
+body{
+font-family: Arial;
+background:#e9eef3;
+text-align:center;
+}
+
+#game{
+background:white;
+width:600px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+button{
+display:block;
+margin:10px auto;
+padding:10px;
+width:250px;
+font-size:16px;
+cursor:pointer;
+}
+
+#score{
+font-size:20px;
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Quiz Vật Lí 10</h1>
+
+<div id="game">
+
+<h2 id="question"></h2>
+
+<button onclick="choose('A')" id="A"></button>
+<button onclick="choose('B')" id="B"></button>
+<button onclick="choose('C')" id="C"></button>
+<button onclick="choose('D')" id="D"></button>
+
+<p id="result"></p>
+<p id="score"></p>
+
+</div>
+
+<script>
+
+let q = [
+
+{q:"1. Trong hệ SI đơn vị của công là gì?",
+A:"cal",B:"W",C:"J",D:"W/s",c:"C"},
+
+{q:"2. Phát biểu sai về năng lượng là gì?",
+A:"Là đại lượng vô hướng",
+B:"Có thể chuyển hóa",
+C:"Luôn bảo toàn",
+D:"Đơn vị SI là cal",c:"D"},
+
+{q:"3. Vật nào không chuyển điện năng thành cơ năng?",
+A:"Quạt điện",B:"Máy giặt",C:"Bàn là",D:"Máy sấy",c:"C"},
+
+{q:"4. Công của lực có công thức?",
+A:"A=F.s",B:"A=F.s.cosα",C:"A=F.s.sinα",D:"A=-F.s",c:"B"},
+
+{q:"5. Khi hạt mưa rơi thế năng chuyển thành?",
+A:"Nhiệt năng",B:"Động năng",C:"Hóa năng",D:"Quang năng",c:"B"},
+
+{q:"6. Lực không sinh công khi kéo vật trên mặt phẳng nghiêng?",
+A:"Trọng lực",B:"Phản lực",C:"Ma sát",D:"Lực kéo",c:"B"},
+
+{q:"7. Đơn vị công suất?",
+A:"Js",B:"kg.m/s",C:"J.m",D:"W",c:"D"},
+
+{q:"8. Công suất xác định bằng?",
+A:"Công x thời gian",
+B:"Công trong 1 đơn vị thời gian",
+C:"Công trên chiều dài",
+D:"Giá trị công",c:"B"},
+
+{q:"9. kWh là đơn vị của?",
+A:"Hiệu suất",B:"Công suất",C:"Động lượng",D:"Công",c:"D"},
+
+{q:"10. Đơn vị không phải công suất?",
+A:"W",B:"kW",C:"kWh",D:"HP",c:"C"},
+
+{q:"11. Công suất P bằng?",
+A:"A/t",B:"t/A",C:"A/s",D:"s/A",c:"A"},
+
+{q:"12. Đại lượng đặc trưng khả năng sinh công trong 1 thời gian?",
+A:"Công cơ học",B:"Công phát động",C:"Công cản",D:"Công suất",c:"D"},
+
+{q:"13. Phát biểu đúng?",
+A:"Công suất lớn → hiệu suất cao",
+B:"Hiệu suất >1",
+C:"Hiệu suất cao → công suất lớn",
+D:"Công suất lớn → sinh công nhanh",c:"D"},
+
+{q:"14. Động năng của vật là?",
+A:"mv²",B:"mv²/2",C:"vm²",D:"vm²/2",c:"B"},
+
+{q:"15. Động năng là đại lượng?",
+A:"Có hướng",B:"Có hướng không âm",C:"Vô hướng không âm",D:"Vô hướng luôn dương",c:"D"},
+
+{q:"16. Thế năng trọng trường không phụ thuộc?",
+A:"Khối lượng",B:"Tốc độ",C:"Độ cao",D:"g",c:"B"},
+
+{q:"17. Vật rơi tự do từ cao xuống thì?",
+A:"Thế năng giảm",B:"Động năng giảm",C:"Thế năng tăng",D:"Động lượng giảm",c:"A"},
+
+{q:"18. Năng lượng tương tác Trái Đất và vật?",
+A:"Thế năng đàn hồi",B:"Động năng",C:"Cơ năng",D:"Thế năng trọng trường",c:"D"},
+
+{q:"19. Chuyển động biến đổi đều theo phương ngang đại lượng nào không đổi?",
+A:"Động năng",B:"Động lượng",C:"Thế năng",D:"Vận tốc",c:"C"},
+
+{q:"20. Tăng khối lượng 10 lần thì thế năng?",
+A:"Tăng 10 lần",B:"Giảm 10 lần",C:"Tăng 100 lần",D:"Giảm 100 lần",c:"A"},
+
+{q:"21. Giảm độ cao 4 lần thì thế năng?",
+A:"Tăng 4",B:"Giảm 4",C:"Tăng 2",D:"Giảm 2",c:"B"},
+
+{q:"22. Tên lửa giảm khối lượng 1 nửa vận tốc tăng gấp đôi thì động năng?",
+A:"Không đổi",B:"Gấp đôi",C:"Gấp bốn",D:"Gấp tám",c:"B"},
+
+{q:"23. Công thức cơ năng trong trọng trường?",
+A:"½mv²+mgh",B:"½mv+mgh",C:"mv²+mgh",D:"mv²+½mgh",c:"A"},
+
+{q:"24. Cơ năng là đại lượng?",
+A:"Luôn dương",B:"≥0",C:"Âm dương hoặc 0",D:"Khác 0",c:"C"},
+
+{q:"25. Cơ năng trong trọng trường bằng?",
+A:"Động năng + thế năng trọng trường",
+B:"Động + thế đàn hồi",
+C:"Thế năng",
+D:"Động năng",c:"A"},
+
+{q:"26. Vật rơi tự do thì?",
+A:"Động năng không đổi",
+B:"Thế năng không đổi",
+C:"Tổng không đổi",
+D:"Tổng luôn đổi",c:"C"},
+
+{q:"27. Cơ năng không bảo toàn khi?",
+A:"Lực đàn hồi",B:"Trọng lực",C:"Ma sát",D:"Không có ma sát",c:"C"},
+
+{q:"28. Động năng cực đại khi?",
+A:"Thế năng cực tiểu",B:"Thế năng cực đại",C:"Cơ năng cực đại",D:"Cơ năng =0",c:"A"},
+
+{q:"29. Hiệu suất là tỉ số?",
+A:"Hao phí/toàn phần",
+B:"Có ích/hao phí",
+C:"Hao phí/toàn phần",
+D:"Có ích/toàn phần",c:"D"},
+
+{q:"30. Hiệu suất càng cao khi?",
+A:"Hao phí lớn",
+B:"Tiêu thụ lớn",
+C:"Hao phí ít",
+D:"Tỉ lệ hao phí nhỏ",c:"D"},
+
+{q:"31. Đánh giá năng lượng có ích/toàn phần gọi là?",
+A:"Năng suất",B:"Hiệu suất",C:"Công suất",D:"Áp suất",c:"B"},
+
+{q:"32. Hiệu suất quá trình năng lượng?",
+A:"H>1",B:"H=1",C:"H<1",D:"0<H<1",c:"D"},
+
+{q:"33. Máy hiệu suất cao thì?",
+A:"Công suất lớn",
+B:"Hiệu suất >1",
+C:"Hao phí ít",
+D:"Hao phí nhiều",c:"C"},
+
+{q:"34. Hiệu suất động cơ cho biết?",
+A:"Năng lượng hao phí",
+B:"Công suất",
+C:"Nhiên liệu dùng",
+D:"Nhiệt nhận",c:"A"},
+
+{q:"35. Hiệu suất máy tăng nghĩa là?",
+A:"Công toàn phần giảm",
+B:"Công có ích tăng",
+C:"Ma sát tăng",
+D:"Công có ích giảm",c:"B"}
+
+];
+
+let i=0;
+let score=0;
+
+function load(){
+document.getElementById("question").innerText=q[i].q;
+
+A.innerText="A. "+q[i].A;
+B.innerText="B. "+q[i].B;
+C.innerText="C. "+q[i].C;
+D.innerText="D. "+q[i].D;
+
+scoreText();
+}
+
+function choose(ans){
+
+if(ans==q[i].c){
+score++;
+document.getElementById("result").innerText="✅ Đúng";
+}else{
+document.getElementById("result").innerText="❌ Sai";
+}
+
+i++;
+
+if(i<q.length){
+setTimeout(()=>{
+document.getElementById("result").innerText="";
+load();
+},800);
+}else{
+document.getElementById("game").innerHTML="<h2>🎉 Điểm của bạn: "+score+"/35</h2>";
+}
+
+}
+
+function scoreText(){
+document.getElementById("score").innerText="Câu "+(i+1)+" / 35";
+}
+
+load();
+
+</script>
+
+</body>
+</html>
+```
